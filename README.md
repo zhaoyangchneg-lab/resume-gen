@@ -2,5 +2,182 @@
 
 Markdown 简历生成器：读取一份 JSON 个人资料，输出排版整洁的 Markdown 简历。
 
-> 项目骨架已就绪；使用说明、目录说明与人工验收命令将在实现与测试完成后补齐。
+本项目是软件工程课程大作业的微型实践项目，按 FlowKit 的五阶段工作流（需求契约 → 原型 → 本地实现 → GitHub 协作 → 测试与质量保障）完成。评分重点不在业务复杂度，而在于需求契约、规范提交、PR、自动化测试与 CI 的真实落地。
 
+## 功能
+
+- 输入单个 JSON 文件，输出 UTF-8、LF 行尾的纯 Markdown 简历。
+- 空栏目（`null`、空串、纯空白、空数组、空对象）整节隐藏，不输出「暂无」。
+- 教育、工作经历、项目分别按 `start` 从新到旧**稳定**排序；同月开始时间保持输入顺序。
+- `start` 与 `end` 只接受 `YYYY-MM`（`end` 额外允许 `至今`）；非法时给出具体字段路径并以退出码 2 中止。
+- 校验全部通过后才渲染并写文件：任何输入错误都不会创建或覆盖输出文件。
+- 默认输出到当前目录 `resume.md`，已存在则静默覆盖；支持 `--output` 指定路径。
+
+## 工作流与工具链
+
+| 阶段 | 工具 | 产物 / 记录 |
+|---|---|---|
+| 需求分析与契约化 | FlowKit（ECNU Max）+ GitHub Issues | [Issue #1](https://github.com/zhaoyangchneg-lab/resume-gen/issues/1) 中的需求契约、Given-When-Then 验收标准；本仓库 `prompt_contract.md` 的冻结决策 D1–D9 |
+| 原型与设计 | FlowKit 生成原型提示词 | 原型提示词与确认反馈保存在 FlowKit 导出记录 |
+| 本地实现 | VS Code + Python 3.12 | `src/resume_gen/` 下的 `cli.py`、`loader.py`、`renderer.py` |
+| 版本管理与协作 | Git + GitHub | 特性分支 `feat/issue-1`，Conventional Commits，Pull Request 合并到 `main` |
+| 测试与质量保障 | pytest + GitHub Actions | `tests/` 下 8 个用例；`.github/workflows/ci.yml` 在 PR/push 到 `main` 时运行 `python -m pytest -q` |
+| AI 协作 | ECNU Max / AI 编程助手 | `prompt_contract.md`：AI 的职责、边界、审核点与冻结决策 |
+
+> 实现的运行时只依赖 Python 3.12 标准库；`pytest>=8.0` 只是开发/测试依赖。
+
+## 目录结构
+
+```text
+.
+├── pyproject.toml              # 项目元数据、setuptools 与 pytest 配置
+├── requirements.txt            # pytest>=8.0（仅开发依赖）
+├── README.md                   # 本文件：简介、工具链、运行/测试/人工验收说明
+├── prompt_contract.md          # 全局 AI 协作规范与冻结的需求契约
+├── .github/workflows/ci.yml    # GitHub Actions：PR/push 时运行 pytest
+├── examples/
+│   ├── profile_full.json       # 完整虚构样例（正常）
+│   ├── profile_minimal.json    # 仅姓名+邮箱、空经历（缺失）
+│   └── profile_invalid_date.json # experience[1].start 非法（边界）
+├── src/resume_gen/
+│   ├── __init__.py             # __version__ = "0.1.0"
+│   ├── __main__.py             # python -m resume_gen 入口
+│   ├── cli.py                  # argparse、退出码、写文件
+│   ├── loader.py               # 读取 + 校验（收集所有错误）
+│   └── renderer.py             # 排序 + 渲染 Markdown
+└── tests/
+    ├── conftest.py             # 读取仓库内虚构样例的夹具
+    ├── test_loader.py          # 日期路径、非法月份/截止日期
+    ├── test_renderer.py        # 栏目顺序、隐藏空节、邮箱行、稳定排序
+    └── test_cli.py             # 错误不覆盖、默认输出静默覆盖
+```
+
+## 快速开始
+
+要求：Python **3.12** 或更高版本、Git。以下命令均在仓库根目录执行。
+
+```bash
+# 1. 创建并激活虚拟环境
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# Windows cmd:        .venv\Scripts\activate.bat
+# Git Bash / Linux:   source .venv/bin/activate
+
+# 2. 安装开发/测试依赖
+python -m pip install -r requirements.txt
+
+# 3. 让 src 布局可被导入（可选；不安装时见下方 PYTHONPATH 方式）
+python -m pip install -e .
+
+# 4. 运行：完整样例 → resume.md
+python -m resume_gen --input examples/profile_full.json --output resume.md
+```
+
+不执行 `pip install -e .` 时，用 `PYTHONPATH` 指向 `src` 即可：
+
+```bash
+# Git Bash / Linux / macOS
+PYTHONPATH=src python -m resume_gen --input examples/profile_full.json --output resume.md
+```
+
+```powershell
+# Windows PowerShell
+$env:PYTHONPATH = "src"
+python -m resume_gen --input examples/profile_full.json --output resume.md
+```
+
+命令行只有两个参数：
+
+| 参数 | 必填 | 默认值 | 说明 |
+|---|---|---|---|
+| `--input` | 是 | — | 输入 JSON 个人资料路径 |
+| `--output` | 否 | `resume.md`（当前目录） | 输出 Markdown 路径；存在则直接覆盖，不询问、不备份 |
+
+## 测试
+
+```bash
+python -m pytest -q
+```
+
+本机（Python 3.12.14 + pytest 9.2.0）实际运行结果：
+
+```text
+........                                                                 [100%]
+8 passed in 0.04s
+```
+
+8 个用例与契约验收标准的对应关系：
+
+| 用例 | 验收点 |
+|---|---|
+| `test_renderer.py::test_full_profile_section_order` | 1 完整资料栏目顺序 |
+| `test_renderer.py::test_stable_desc_sort` | 2 按 `start` 稳定倒序 |
+| `test_renderer.py::test_hide_empty_sections` | 3 隐藏空栏目、不出现「暂无」 |
+| `test_renderer.py::test_contact_single_email` | 4 仅有邮箱时顶部信息行 |
+| `test_loader.py::test_invalid_start_report_path` | 5 非法日期报出精确路径 |
+| `test_loader.py::test_invalid_month_13` | 6 非法月份/截止日期报错、`至今` 合法 |
+| `test_cli.py::test_cli_error_does_not_overwrite` | 5/7 非法输入退出码 2 且不覆盖已有输出 |
+| `test_cli.py::test_cli_default_output_overwrites_silently` | 7 默认 `resume.md` 静默覆盖 |
+
+## 人工验收（逐条对应契约 7 项）
+
+以下命令使用 Bash 风格路径 `/tmp`（Git Bash、Linux、macOS）；Windows PowerShell 可换成 `.tmp\acceptance\` 等目录。假定当前目录是仓库根目录，并且已激活虚拟环境；若未 `pip install -e .`，每条命令前加 `PYTHONPATH=src`。
+
+### 验收 1：完整资料，栏目顺序
+
+```bash
+python -m resume_gen --input examples/profile_full.json --output /tmp/out1.md
+cat /tmp/out1.md
+```
+
+期望：退出码 0；依次出现 `# 张伟`、信息行、`## 摘要`、`## 教育`、`## 工作经历`、`## 项目`。
+
+### 验收 2：稳定倒序
+
+```bash
+python -m resume_gen --input examples/profile_full.json --output /tmp/out2.md
+grep -n '^### ' /tmp/out2.md
+```
+
+期望工作经历标题顺序：`云帆数据（2021-03）` → `星河科技（2020-01）` → `晨光软件（2020-01）`；两条 `2020-01` 保持输入顺序。
+
+### 验收 3、4：隐藏空节 + 仅邮箱联系方式行
+
+```bash
+python -m resume_gen --input examples/profile_minimal.json --output /tmp/out3.md
+cat /tmp/out3.md
+grep -c '暂无' /tmp/out3.md && echo "不应出现暂无" || echo "OK"
+```
+
+期望输出仅两行：`# 李娜` 与 `lina@example.com`；没有 `## 摘要`、`## 教育`、`## 工作经历`、`## 项目`，也不含「暂无」。
+
+### 验收 5、6：非法日期路径与月份，不覆盖已有文件
+
+```bash
+printf 'KEEP' > /tmp/keep.md
+python -m resume_gen --input examples/profile_invalid_date.json --output /tmp/keep.md ; echo "exit=$?"
+cat /tmp/keep.md        # 必须仍为 KEEP，且不是 KEEPKEEP
+```
+
+期望：`exit=2`；stderr 含 `resume_gen: 输入错误: experience[1].start = "2023年3月"，期望格式 YYYY-MM`；输出文件仍为 `KEEP`。
+
+月份越界的检查（`2023-13`）与 `end` 为 `2023-06-01` 的检查可用任意 JSON 编辑器把样例中的日期改掉，或直接看 `tests/test_loader.py::test_invalid_month_13`。
+
+### 验收 7：默认输出直接覆盖
+
+```bash
+cd /tmp && echo 'OLD' > resume.md && PYTHONPATH=$OLDPWD/src python -m resume_gen --input $OLDPWD/examples/profile_full.json ; echo "exit=$?" && head -1 resume.md
+```
+
+期望：`exit=0`，`resume.md` 第一行为 `# 张伟`（原 `OLD` 被静默覆盖，没有任何交互提示）。
+
+## 关键设计说明
+
+- **错误收集**：`validate_profile` 不遇错即停，而是尽量收集全部错误后一次性抛出；`ValidationError.errors` 中每条都是可直接打印到 stderr 的完整消息。
+- **空值判定**：统一由 `is_blank()` 实现；完全为空的数组条目被整条忽略，**非空条目**才要求合法 `start`。
+- **写前校验**：`cli.main` 只有在 `load_profile → validate_profile → render` 全部完成后才打开输出文件，因此非法输入不会创建或破坏已有输出。
+- **AI 贡献与审核**：需求契约、原型提示词与开发指令由 FlowKit 的 ECNU Max 生成；编码由 AI 助手按指令实现，每一步的改动由人（操作者）查看 `git diff`、核对测试断言并提交。`prompt_contract.md` 中的冻结决策是对 AI 生成内容的约束与校正。
+
+## 已知边界（契约 Out）
+
+PDF/HTML 导出、自定义样式模板、头像、多语言、Web 界面不在本期范围。

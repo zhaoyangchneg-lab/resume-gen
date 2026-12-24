@@ -5,6 +5,7 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+pytest-of-*/
 *.egg-info/
 build/
 dist/
@@ -15,4 +16,3 @@ out*.md
 
 # Logs
 *.log
-
