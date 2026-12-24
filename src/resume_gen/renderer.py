@@ -36,6 +36,12 @@ def _iter_entries(profile: dict, section: str) -> list[dict]:
     return [entry for entry in raw if isinstance(entry, dict) and not _is_empty_entry(entry)]
 
 
+def sort_by_start(entries: list[dict]) -> list[dict]:
+    """按 ``start`` 从新到旧稳定排序；返回新列表，不修改入参。"""
+
+    return sorted(entries, key=lambda entry: _text(entry.get("start")), reverse=True)
+
+
 def _highlights(entry: dict) -> list[str]:
     raw = entry.get("highlights")
     if isinstance(raw, str):
@@ -109,7 +115,8 @@ def render(profile: dict) -> str:
         ("## 项目", "projects"),
     )
     for title, section in sections:
-        entries = _iter_entries(profile, section)
+        # 先过滤完全为空的条目，再按 start 稳定倒序，最后渲染。
+        entries = sort_by_start(_iter_entries(profile, section))
         section_block = _section(title, entries, section)
         if section_block is not None:
             blocks.append(section_block)
@@ -117,4 +124,3 @@ def render(profile: dict) -> str:
     if not blocks:
         return ""
     return "\n\n".join(blocks) + "\n"
-
