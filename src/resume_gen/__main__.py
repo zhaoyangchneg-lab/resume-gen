@@ -1,2 +1,7 @@
-"""``python -m resume_gen`` 入口（第 5 步接入 CLI）。"""
+"""``python -m resume_gen`` 入口。"""
+
+from .cli import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())
 
