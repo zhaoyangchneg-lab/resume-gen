@@ -1,0 +1,18 @@
+# Python / tooling
+.venv/
+.tmp/
+.deps/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+pytest-of-*/
+*.egg-info/
+build/
+dist/
+
+# Local run output
+resume.md
+out*.md
+
+# Logs
+*.log
