@@ -1,0 +1,87 @@
+﻿{
+    "repo":  {
+                 "html_url":  "https://github.com/zhaoyangchneg-lab/resume-gen",
+                 "full_name":  "zhaoyangchneg-lab/resume-gen",
+                 "private":  false,
+                 "default_branch":  "main",
+                 "pushed_at":  "2026-12-24T09:28:30Z"
+             },
+    "pr":  {
+               "head":  "feat/issue-1",
+               "base":  "main",
+               "state":  "closed",
+               "changed_files":  19,
+               "title":  "feat: 实现 Markdown 简历生成器（resume_gen）",
+               "merged_at":  "2026-12-24T09:28:30Z",
+               "review_comments":  0,
+               "merge_commit_sha":  "730eb56fd6807365bc4451678636af3332abc014",
+               "number":  2,
+               "additions":  1033,
+               "merged":  true,
+               "commits":  7,
+               "html_url":  "https://github.com/zhaoyangchneg-lab/resume-gen/pull/2",
+               "deletions":  1
+           },
+    "issue":  {
+                  "closed_at":  "2026-12-24T09:28:31Z",
+                  "number":  1,
+                  "state_reason":  "completed",
+                  "html_url":  "https://github.com/zhaoyangchneg-lab/resume-gen/issues/1",
+                  "state":  "closed",
+                  "title":  "需求契约：Markdown 简历生成器（resume_gen）"
+              },
+    "runs":  [
+                 {
+                     "head_sha":  "730eb56fd6807365bc4451678636af3332abc014",
+                     "id":  51555704545,
+                     "run_number":  2,
+                     "html_url":  "https://github.com/zhaoyangchneg-lab/resume-gen/actions/runs/51555704545",
+                     "conclusion":  "success",
+                     "event":  "push",
+                     "name":  "Python tests",
+                     "head_branch":  "main",
+                     "status":  "completed"
+                 },
+                 {
+                     "head_sha":  "d86731521a4e82170d1c5c24fd5f1f7bc3cb8347",
+                     "id":  51555447575,
+                     "run_number":  1,
+                     "html_url":  "https://github.com/zhaoyangchneg-lab/resume-gen/actions/runs/51555447575",
+                     "conclusion":  "success",
+                     "event":  "pull_request",
+                     "name":  "Python tests",
+                     "head_branch":  "feat/issue-1",
+                     "status":  "completed"
+                 }
+             ],
+    "reviews":  [
+                    {
+                        "html_url":  "https://github.com/zhaoyangchneg-lab/resume-gen/pull/2#pullrequestreview-6494114773",
+                        "submitted_at":  "2026-12-24T09:28:09Z",
+                        "user":  "zhaoyangchneg-lab",
+                        "id":  6494114773,
+                        "state":  "COMMENTED"
+                    }
+                ],
+    "changed_files":  [
+                          ".gitattributes",
+                          ".github/workflows/ci.yml",
+                          ".gitignore",
+                          "README.md",
+                          "examples/profile_full.json",
+                          "examples/profile_invalid_date.json",
+                          "examples/profile_minimal.json",
+                          "prompt_contract.md",
+                          "pyproject.toml",
+                          "requirements.txt",
+                          "src/resume_gen/__init__.py",
+                          "src/resume_gen/__main__.py",
+                          "src/resume_gen/cli.py",
+                          "src/resume_gen/loader.py",
+                          "src/resume_gen/renderer.py",
+                          "tests/conftest.py",
+                          "tests/test_cli.py",
+                          "tests/test_loader.py",
+                          "tests/test_renderer.py"
+                      ]
+}

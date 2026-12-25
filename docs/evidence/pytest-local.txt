@@ -1,0 +1,13 @@
+resume-gen local pytest output
+date: 2026-12-24 (Asia/Shanghai)
+environment: Windows, Python 3.12.14, pytest 9.2.0 (project .venv)
+command (run from repository root): .\.venv\Scripts\python.exe -m pytest -q
+
+# Implementation stage (feat/issue-1)
+........                                                                 [100%]
+8 passed in 0.03s
+
+# Regression after PR #2 merge (local main synced to 730eb56fd6807365bc4451678636af3332abc014)
+........                                                                 [100%]
+8 passed in 0.04s
+

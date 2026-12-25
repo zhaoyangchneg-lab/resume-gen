@@ -4,6 +4,8 @@ Markdown 简历生成器：读取一份 JSON 个人资料，输出排版整洁�
 
 本项目是软件工程课程大作业的微型实践项目，按 FlowKit 的五阶段工作流（需求契约 → 原型 → 本地实现 → GitHub 协作 → 测试与质量保障）完成。评分重点不在业务复杂度，而在于需求契约、规范提交、PR、自动化测试与 CI 的真实落地。
 
+交付范围：**团队大作业 任务 3（微型项目实践开发）** 与 **个人大作业（AI 时代的软件开发工作流构建与实践）**。全部过程文档见 [docs/README.md](docs/README.md)。
+
 ## 功能
 
 - 输入单个 JSON 文件，输出 UTF-8、LF 行尾的纯 Markdown 简历。
@@ -19,12 +21,40 @@ Markdown 简历生成器：读取一份 JSON 个人资料，输出排版整洁�
 |---|---|---|
 | 需求分析与契约化 | FlowKit（ECNU Max）+ GitHub Issues | [Issue #1](https://github.com/zhaoyangchneg-lab/resume-gen/issues/1) 中的需求契约、Given-When-Then 验收标准；本仓库 `prompt_contract.md` 的冻结决策 D1–D9 |
 | 原型与设计 | FlowKit 生成原型提示词 | 原型提示词与确认反馈保存在 FlowKit 导出记录 |
-| 本地实现 | VS Code + Python 3.12 | `src/resume_gen/` 下的 `cli.py`、`loader.py`、`renderer.py` |
+| 本地实现 | Python 3.12 + Git（FlowKit 阶段名「VS Code 本地实现」） | `src/resume_gen/` 下的 `cli.py`、`loader.py`、`renderer.py`；本机无 Copilot 扩展，开发指令由当前 AI 助手执行，详见 [docs/workflow.md](docs/workflow.md) 的偏差说明 |
 | 版本管理与协作 | Git + GitHub | 特性分支 `feat/issue-1`，Conventional Commits，Pull Request 合并到 `main` |
 | 测试与质量保障 | pytest + GitHub Actions | `tests/` 下 8 个用例；`.github/workflows/ci.yml` 在 PR/push 到 `main` 时运行 `python -m pytest -q` |
-| AI 协作 | ECNU Max / AI 编程助手 | `prompt_contract.md`：AI 的职责、边界、审核点与冻结决策 |
+| AI 协作 | FlowKit / ECNU Max（生成契约、原型提示词、开发指令、PR 文案）+ DeepSeek Harness（按指令编码） | `prompt_contract.md`：AI 的职责、边界、审核点与冻结决策；交互记录见 [docs/ai-collaboration.md](docs/ai-collaboration.md) |
 
 > 实现的运行时只依赖 Python 3.12 标准库；`pytest>=8.0` 只是开发/测试依赖。
+
+## 课程作业文档与图示
+
+| 文档 | 内容 |
+|---|---|
+| [docs/README.md](docs/README.md) | 课程作业文档索引、团队任务 3 验收对照、个人大作业提交要求对照、证据索引 |
+| [docs/workflow.md](docs/workflow.md) | 个性化工作流：流程图、阶段输入/操作/输出/验收、工具链 / 插件 / 环境配置、自动化与人工决策点 |
+| [docs/requirements.md](docs/requirements.md) | 需求规格说明书（FR / NFR、数据结构、D1–D9、7 条 Given-When-Then 验收标准） |
+| [docs/design.md](docs/design.md) | 软件设计说明书：架构、模块职责、接口、渲染规则、原型与设计取舍 |
+| [docs/ai-collaboration.md](docs/ai-collaboration.md) | AI 协作规范、关键提示词、实际交互时间线、人工审核与纠正 |
+| [docs/testing.md](docs/testing.md) | 8 个测试用例与断言、人工验收实测、GitHub Actions 记录、代码审查与缺陷处理 |
+| [docs/Reflection.md](docs/Reflection.md) | 项目实践总结与个人反思（提效分析、AI 幻觉纠正、角色认知、对未来的基本判断） |
+| [docs/Personal-Contribution.md](docs/Personal-Contribution.md) | 团队任务 3 的个人贡献说明与实践总结 |
+| [prompt_contract.md](prompt_contract.md) | 全局 AI 协作规范与冻结的需求契约 D1–D9 |
+| [Issue #1](https://github.com/zhaoyangchneg-lab/resume-gen/issues/1) · [PR #2](https://github.com/zhaoyangchneg-lab/resume-gen/pull/2) · [PR 审查](https://github.com/zhaoyangchneg-lab/resume-gen/pull/2#pullrequestreview-6494114773) | 需求契约、代码审查、合并的 GitHub 原始记录 |
+| [PR CI](https://github.com/zhaoyangchneg-lab/resume-gen/actions/runs/51555447575) · [main CI](https://github.com/zhaoyangchneg-lab/resume-gen/actions/runs/51555704545) | 两次 GitHub Actions 运行记录（均 success） |
+
+**架构与数据流**
+
+![resume_gen 架构与数据流](docs/assets/architecture.png)
+
+**FlowKit 工作流程图**（原图较长；缩放显示如下，原始尺寸见 [docs/assets/flowkit-workflow.png](docs/assets/flowkit-workflow.png)，各阶段说明见 [docs/workflow.md](docs/workflow.md)）：
+
+<img src="docs/assets/flowkit-workflow.png" width="560" alt="FlowKit 工作流程图">
+
+**FlowKit 五阶段全部完成截图**
+
+![FlowKit 五阶段完成](docs/assets/flowkit-complete.jpg)
 
 ## 目录结构
 
@@ -34,7 +64,19 @@ Markdown 简历生成器：读取一份 JSON 个人资料，输出排版整洁�
 ├── requirements.txt            # pytest>=8.0（仅开发依赖）
 ├── README.md                   # 本文件：简介、工具链、运行/测试/人工验收说明
 ├── prompt_contract.md          # 全局 AI 协作规范与冻结的需求契约
+├── .gitattributes              # 强制 LF 行尾
 ├── .github/workflows/ci.yml    # GitHub Actions：PR/push 时运行 pytest
+├── docs/                       # 课程作业过程文档（索引：docs/README.md）
+│   ├── README.md               # 文档索引与考核点对照
+│   ├── workflow.md             # 工作流设计与工具链 / 环境
+│   ├── requirements.md         # 需求规格说明书与验收标准
+│   ├── design.md               # 软件设计说明书（架构 / 接口 / 原型）
+│   ├── ai-collaboration.md     # AI 协作规范、提示词与交互记录
+│   ├── testing.md              # 测试用例、报告、CI 与审查 / 缺陷记录
+│   ├── Reflection.md           # 项目实践总结与个人反思
+│   ├── Personal-Contribution.md # 个人贡献说明
+│   ├── assets/                 # architecture.png / flowkit-workflow.png / flowkit-complete.jpg
+│   └── evidence/               # FlowKit 最终导出、开发指令、PR 正文、审查、pytest 输出等原始证据
 ├── examples/
 │   ├── profile_full.json       # 完整虚构样例（正常）
 │   ├── profile_minimal.json    # 仅姓名+邮箱、空经历（缺失）
