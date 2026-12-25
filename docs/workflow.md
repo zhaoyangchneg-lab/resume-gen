@@ -84,7 +84,7 @@ flowchart TB
 | 项目 | 内容 |
 |---|---|
 | 输入 | 冻结契约 + 原型提示词 + 反馈 + FlowKit 生成的约 9k 字开发指令 |
-| 操作（AI） | 按指令实现：`loader.py`（读取、校验、错误收集）、`renderer.py`（过滤、稳定倒序、Markdown 渲染）、`cli.py` / `__main__.py`（argparse、退出码、写文件）；编写 8 个 pytest 用例、3 个虚构样例、`README.md`、`prompt_contract.md` 与 CI 配置 |
+| 操作（AI） | 按指令实现：`loader.py`（读取、校验、错误收集）、`renderer.py`（过滤、稳定倒序、Markdown 渲染）、`cli.py` / `__main__.py`（argparse、退出码、写文件）；编写 8 个 pytest 用例、3 个虚构样例、`README.md`、`prompt_contract.md` 与 CI 配置。编码规范见 [coding-standards.md](coding-standards.md) |
 | 操作（人） | 在特性分支 `feat/issue-1` 上逐小步审查 diff；核对测试断言是否真的覆盖契约；按建议信息执行 Conventional Commits 提交；本地运行 `pytest -q` 与样例核对 |
 | 输出 | 7 个 Conventional Commits（从 `chore:` 到 `ci:`）；19 个文件，+1033 / −1；本地 `8 passed`；FlowKit `local` 字段记录实测结果 |
 | 验收 | `pytest -q` 全绿；至少 3 个核心逻辑测试；本地样例满足 7 条验收标准；不实现 Out 范围；字面契约 D1–D9 与代码一致 |
@@ -218,4 +218,3 @@ core.autocrlf = false                               # 配合 .gitattributes 保�
 - [evidence/code-review.md](evidence/code-review.md)
 - [evidence/github-final-state.json](evidence/github-final-state.json)
 - 截图：`assets/flowkit-complete.jpg`（FlowKit 五阶段完成）
-

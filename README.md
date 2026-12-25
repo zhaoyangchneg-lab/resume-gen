@@ -36,6 +36,7 @@ Markdown 简历生成器：读取一份 JSON 个人资料，输出排版整洁�
 | [docs/workflow.md](docs/workflow.md) | 个性化工作流：流程图、阶段输入/操作/输出/验收、工具链 / 插件 / 环境配置、自动化与人工决策点 |
 | [docs/requirements.md](docs/requirements.md) | 需求规格说明书（FR / NFR、数据结构、D1–D9、7 条 Given-When-Then 验收标准） |
 | [docs/design.md](docs/design.md) | 软件设计说明书：架构、模块职责、接口、渲染规则、原型与设计取舍 |
+| [docs/coding-standards.md](docs/coding-standards.md) | 编码规范、错误处理约定、测试 / Git 规范、AI 参与方式与代码审核责任 |
 | [docs/ai-collaboration.md](docs/ai-collaboration.md) | AI 协作规范、关键提示词、实际交互时间线、人工审核与纠正 |
 | [docs/testing.md](docs/testing.md) | 8 个测试用例与断言、人工验收实测、GitHub Actions 记录、代码审查与缺陷处理 |
 | [docs/Reflection.md](docs/Reflection.md) | 项目实践总结与个人反思（提效分析、AI 幻觉纠正、角色认知、对未来的基本判断） |
@@ -71,6 +72,7 @@ Markdown 简历生成器：读取一份 JSON 个人资料，输出排版整洁�
 │   ├── workflow.md             # 工作流设计与工具链 / 环境
 │   ├── requirements.md         # 需求规格说明书与验收标准
 │   ├── design.md               # 软件设计说明书（架构 / 接口 / 原型）
+│   ├── coding-standards.md     # 编码规范、AI 参与方式与代码审核约定
 │   ├── ai-collaboration.md     # AI 协作规范、提示词与交互记录
 │   ├── testing.md              # 测试用例、报告、CI 与审查 / 缺陷记录
 │   ├── Reflection.md           # 项目实践总结与个人反思
