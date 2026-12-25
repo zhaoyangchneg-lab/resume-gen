@@ -1,0 +1,19 @@
+Source: downloaded GitHub Actions job log for run 51555447575 (event: pull_request)
+Workflow: Python tests / job: test / step: Run python -m pytest -q
+Commit: d86731521a4e82170d1c5c24fd5f1f7bc3cb8347 (feat/issue-1 head)
+Runner: GitHub Actions / ubuntu-latest
+pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Installed during job: pytest-9.2.0, pluggy-1.7.0, iniconfig-2.3.1, packaging-26.4, pygments-2.21.1
+
+--- actual step log (timestamps and ANSI escapes removed) ---
+##[group]Run python -m pytest -q
+python -m pytest -q
+shell: /usr/bin/bash -e {0}
+...
+##[endgroup]
+........                                                                 [100%]
+8 passed in 0.04s
+
+Job status: completed / success (2026-12-24T09:27:15Z)
+Workflow run URL: https://github.com/zhaoyangchneg-lab/resume-gen/actions/runs/51555447575
+
