@@ -52,7 +52,7 @@ FlowKit 的每个「生成」按钮都会把下表的任务提示词与当前项
 | 16:58—17:24 | 3 实现 | 依次完成 6 步并逐项审查：本地 `pytest -q` → `8 passed`；手工验收正常 / 缺失 / 越界 / 不覆盖 / 默认覆盖；提交 7 个 Conventional Commits（含 CI）并推送 `feat/issue-1` | 代码、测试、README、CI 配置均由 AI 助手按指令生成初稿；操作者核对 diff 与断言后提交 |
 | 17:24—17:26 | 4 协作 | 填入 `diff`（实际改动、验证、贡献估算 1,446 字符），点击「生成 PR 正文」 | 约 16 秒后返回 1,989 字符 PR 正文，未知 CI 状态标为“待填”；人工去掉围栏、补标题创建 PR #2 |
 | 17:26—17:27 | 5 测试 | 核对 PR #2；查看 PR Checks | GitHub Actions `Python tests`（run 51555447575）自动运行：Python 3.12.16，`8 passed in 0.04s`，success |
-| 17:27—17:28 | 5 测试 | 依据真实结果更新 PR 正文中的 CI 勾选；提交代码审查记录（无阻塞，2 条建议记后续） | 审查 URL：pull/2#pullrequestreview-6494114773 |
+| 17:27—17:28 | 5 测试 | 依据真实结果更新 PR 正文中的 CI 勾选；提交代码审查记录（无阻塞，2 条建议记后续） | 审查 review id `6494114773`（COMMENTED）；原网页记录已失效，离线原文见 [evidence/code-review.md](evidence/code-review.md) |
 | 17:28 | 5 合并 | 确认最新 CI 通过 + 审查完成 → `Create a merge commit` | merged=True，merge commit `730eb56…`；Issue #1 自动关闭（closed / completed） |
 | 17:28—17:30 | 5 验证 | 同步本地 `main` 回归 `8 passed in 0.04s`；填 FlowKit `links` 字段：PR、两次 CI、审查、合并、Issue 关闭、最终验收 | main push CI run 51555704545 success；FlowKit 五个阶段全部 ✓；导出 `flowkit-final.json`（32,536 字节） |
 | 17:30—17:31 | 4/5 校验 | 回填最终 PR 正文与 `diff` 中的真实结果（去掉“待执行”措辞），重新确认阶段 4/5 并再导出 | 最终导出记录中 `done0…done4 = true`、`stage = 4`（5/5） |
@@ -106,4 +106,3 @@ FlowKit 的每个「生成」按钮都会把下表的任务提示词与当前项
 | [evidence/code-review.md](evidence/code-review.md) | PR 审查意见与处理结果（COMMENTED，通过） |
 | [evidence/github-final-state.json](evidence/github-final-state.json) | GitHub API 最终状态快照（repo、PR、Issue、runs、reviews、changed files） |
 | assets/flowkit-complete.jpg | FlowKit 五阶段全部 ✓ 的截图（2026-12-24 17:30） |
-

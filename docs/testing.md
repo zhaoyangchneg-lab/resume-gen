@@ -106,10 +106,11 @@ jobs:
       - run: python -m pytest -q
 ```
 
-| 事件 | Run ID / URL | 触发提交 | 状态 | 关键结果 |
+| 事件 | Run ID（离线/线上） | 触发提交 | 状态 | 关键结果 |
 |---|---|---|---|---|
-| `pull_request`（PR #2 打开/更新） | [51555447575](https://github.com/zhaoyangchneg-lab/resume-gen/actions/runs/51555447575) | `d867315`（feat/issue-1 头） | **completed / success**（2026-12-24T09:27:16Z） | Job `test` success；步骤 `Run python -m pytest -q` success，`8 passed in 0.04s`；Python 3.12.16 |
-| `push`（PR #2 合并后的 main） | [51555704545](https://github.com/zhaoyangchneg-lab/resume-gen/actions/runs/51555704545) | `730eb56`（merge commit） | **completed / success** | Job `test` success；5 个运行步骤全部 success |
+| `pull_request`（PR #2 打开/更新，历史，离线保留） | `51555447575` | `d867315`（feat/issue-1 头） | **completed / success**（2026-12-24T09:27:16Z） | Job `test` success；步骤 `Run python -m pytest -q` success，`8 passed in 0.04s`；Python 3.12.16 |
+| `push`（PR #2 合并后的 main，历史，离线保留） | `51555704545` | `730eb56`（merge commit） | **completed / success** | Job `test` success；5 个运行步骤全部 success |
+| `push`（2026-12-25 重建仓库后的 main，当前线上） | [51735410529](https://github.com/zhaoyangchneg-lab/resume-gen/actions/runs/51735410529) | `43e31f5` | **completed / success** | Job `test` success；工作流 `.github/workflows/ci.yml` 自动运行通过 |
 
 PR 运行的 pytest 步骤原始输出（来自 GitHub Actions 日志下载，已去掉时间戳/ANSI）：
 
@@ -130,7 +131,7 @@ python -m pytest -q
 ### 6.1 代码审查
 
 审查对象：`feat/issue-1` @ `d867315`（相对 `main` 的 7 个提交、19 个文件）。
-审查记录：https://github.com/zhaoyangchneg-lab/resume-gen/pull/2#pullrequestreview-6494114773 （GitHub Review id 6494114773，事件 `COMMENTED`）。
+审查记录：原 GitHub Review id `6494114773`（事件 `COMMENTED`；原 PR 页面已随仓库重建失效，不再保留旧链接）。离线原文见 `docs/evidence/code-review.md`。
 
 审查结论：**通过，无阻塞问题**。逐项核对：
 
@@ -172,4 +173,3 @@ python -m pytest -q
 | 代码审查 | 通过，无阻塞问题；2 条建议有记录和后续处理安排 |
 | 需求闭环 | `Closes #1` 随 PR #2 合并自动关闭 Issue #1（closed / completed） |
 | 交付可用性 | main 上可运行；README 提供安装、启动、测试与人工验收命令 |
-

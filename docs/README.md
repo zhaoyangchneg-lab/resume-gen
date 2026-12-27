@@ -5,6 +5,8 @@
 微型项目：`resume_gen` v0.1.0 —— 把 JSON 个人资料转换为 Markdown 简历的 Python 3.12 命令行工具。
 公开仓库：https://github.com/zhaoyangchneg-lab/resume-gen
 
+> **历史记录说明（2026-12-25）**：仓库曾删除后重建，原 PR #2/#3/#4、审查与旧 CI 的 GitHub 网页记录已无法恢复，也不再保留旧链接；对应原文以 `evidence/` 中的离线材料为准。当前可用的线上入口见第 5 节。
+
 ## 1. 文档导航
 
 | 文档 | 内容 | 适用考核点 |
@@ -31,8 +33,8 @@
 | 软件设计文档和架构图 | [design.md](design.md)（接口签名、模块职责、渲染规则、原型）；`assets/architecture.png` |
 | AI 协作规范、关键提示词和交互记录 | [prompt_contract.md](../prompt_contract.md)；[ai-collaboration.md](ai-collaboration.md)（任务提示词、时间线、审核实例）；`evidence/flowkit-final.json`、`evidence/dev-instruction.md` |
 | 项目实践总结与个人反思 | [Reflection.md](Reflection.md)；[Personal-Contribution.md](Personal-Contribution.md)（含个人贡献说明） |
-| Git 提交、分支与 PR 记录，代码审查意见及处理结果 | 7 个 Conventional Commits（`feat/issue-1`）+ merge commit `730eb56…`；PR #2：https://github.com/zhaoyangchneg-lab/resume-gen/pull/2 ；审查：https://github.com/zhaoyangchneg-lab/resume-gen/pull/2#pullrequestreview-6494114773 ；摘要见 [testing.md](testing.md) 第 6 节与 `evidence/code-review.md` |
-| 测试用例、测试报告和 CI 运行记录 | `tests/` 8 个 pytest 用例；[testing.md](testing.md)；`evidence/pytest-local.txt`、`evidence/pytest-ci-pr.txt`、`evidence/github-final-state.json`；GitHub Actions runs 51555447575（PR）/ 51555704545（main） |
+| Git 提交、分支与 PR 记录，代码审查意见及处理结果 | 7 个 Conventional Commits（`feat/issue-1`）+ merge commit `730eb56…`；原 PR #2 正文与审查原文见 `evidence/pr-body.md`、`evidence/code-review.md`（网页记录已失效，离线保留）；摘要见 [testing.md](testing.md) 第 6 节 |
+| 测试用例、测试报告和 CI 运行记录 | `tests/` 8 个 pytest 用例；[testing.md](testing.md)；`evidence/pytest-local.txt`、`evidence/pytest-ci-pr.txt`、`evidence/github-final-state.json`；历史功能 runs 51555447575（PR）/ 51555704545（main）的离线日志随包保留；重建后新 run 51735410529 success |
 | 可运行的软件或可访问的部署地址 | 公开仓库 `main` 分支的 `src/resume_gen/`（README 有启动命令）；纯 CLI 软件无需在线部署，按 README 本地运行即可 |
 | 安装、部署及使用说明 | [README.md](../README.md) 的「快速开始」「测试」「人工验收」 |
 | 小组合作任务：每人独立提交个人贡献说明及实践总结 | [Personal-Contribution.md](Personal-Contribution.md)；[Reflection.md](Reflection.md) |
@@ -45,8 +47,8 @@
 | 完整开发一个微型 Web 应用或 CLI 工具 | ✅ CLI 工具 `resume_gen` 已合并到 `main`，可运行 | `src/resume_gen/`、`examples/`、README；PR #2 merged |
 | 需求沉淀：GitHub Issues 或 README 结构化需求契约（含 Given-When-Then） | ✅ Issue #1 正文即需求契约，含 7 条 GWT；README 与 `docs/requirements.md` 同步说明 | https://github.com/zhaoyangchneg-lab/resume-gen/issues/1 ；[requirements.md](requirements.md) |
 | 规范提交：至少 5 次符合 Conventional Commits 的小步提交 | ✅ `feat/issue-1` 上 **7 个**：`chore` / `feat`×3 / `fix` / `test` / `ci` | `git log --oneline main..feat/issue-1`；PR #2 Commits；[workflow.md](workflow.md) |
-| 分支与合并：特性分支 → PR → main，PR 描述说明 AI 贡献比例 | ✅ `feat/issue-1` → PR #2 → `main`（merge commit `730eb56fd6807365bc4451678636af3332abc014`）；PR 正文写入 AI ≈ 75% / 人工 ≈ 25% | https://github.com/zhaoyangchneg-lab/resume-gen/pull/2 ；`evidence/pr-body.md` |
-| 自动化测试：AI 辅助编写至少 3 个核心逻辑单元测试，并在 GitHub Actions 跑通 | ✅ 8 个 pytest 用例（核心逻辑 6 个 + CLI 2 个）；PR run 51555447575 success（`8 passed in 0.04s`）；main run 51555704545 success | `tests/`、`.github/workflows/ci.yml`、[testing.md](testing.md)；GitHub Actions 记录 |
+| 分支与合并：特性分支 → PR → main，PR 描述说明 AI 贡献比例 | ✅ `feat/issue-1` → PR #2 → `main`（merge commit `730eb56fd6807365bc4451678636af3332abc014`）；PR 正文写入 AI ≈ 75% / 人工 ≈ 25% | 原 PR #2 正文（离线原文）：[evidence/pr-body.md](evidence/pr-body.md)；审查：[evidence/code-review.md](evidence/code-review.md) |
+| 自动化测试：AI 辅助编写至少 3 个核心逻辑单元测试，并在 GitHub Actions 跑通 | ✅ 8 个 pytest 用例（核心逻辑 6 个 + CLI 2 个）；历史 PR run 51555447575 success（`8 passed in 0.04s`）；历史 main run 51555704545 success；重建后 main run [51735410529](https://github.com/zhaoyangchneg-lab/resume-gen/actions/runs/51735410529) success | `tests/`、`.github/workflows/ci.yml`、[testing.md](testing.md)；`evidence/pytest-ci-pr.txt`、`evidence/github-final-state.json` |
 
 ## 4. 原始证据文件
 
@@ -66,12 +68,11 @@
 ## 5. 关键链接一览
 
 - 仓库：https://github.com/zhaoyangchneg-lab/resume-gen
-- Issue #1（需求契约，已关闭）：https://github.com/zhaoyangchneg-lab/resume-gen/issues/1
-- PR #2（已合并）：https://github.com/zhaoyangchneg-lab/resume-gen/pull/2
-- 审查记录：https://github.com/zhaoyangchneg-lab/resume-gen/pull/2#pullrequestreview-6494114773
-- CI（PR）：https://github.com/zhaoyangchneg-lab/resume-gen/actions/runs/51555447575 （success）
-- CI（main push）：https://github.com/zhaoyangchneg-lab/resume-gen/actions/runs/51555704545 （success）
-- Merge commit：`730eb56fd6807365bc4451678636af3332abc014`
+- Issue #1（需求契约，已恢复并保持关闭）：https://github.com/zhaoyangchneg-lab/resume-gen/issues/1
+- GitHub Actions（重建后新运行，success）：https://github.com/zhaoyangchneg-lab/resume-gen/actions/runs/51735410529
+- GitHub Actions 列表：https://github.com/zhaoyangchneg-lab/resume-gen/actions
+- Merge commit（历史）：`730eb56fd6807365bc4451678636af3332abc014`
+- 原 PR #2 正文、审查、历史 CI 日志（原网页记录已失效，仅离线保留）：[evidence/pr-body.md](evidence/pr-body.md)、[evidence/code-review.md](evidence/code-review.md)、[evidence/pytest-ci-pr.txt](evidence/pytest-ci-pr.txt)、[evidence/pytest-local.txt](evidence/pytest-local.txt)
 
 ## 6. 如实披露的边界
 

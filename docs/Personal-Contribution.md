@@ -22,12 +22,14 @@
 
 - 仓库：https://github.com/zhaoyangchneg-lab/resume-gen
 - 需求契约 Issue #1：https://github.com/zhaoyangchneg-lab/resume-gen/issues/1 （closed / completed）
-- Pull Request #2：https://github.com/zhaoyangchneg-lab/resume-gen/pull/2 （merged）
-- 代码审查：https://github.com/zhaoyangchneg-lab/resume-gen/pull/2#pullrequestreview-6494114773
-- PR CI：https://github.com/zhaoyangchneg-lab/resume-gen/actions/runs/51555447575
-- main CI：https://github.com/zhaoyangchneg-lab/resume-gen/actions/runs/51555704545
+- 重建后的 GitHub Actions 运行（success）：https://github.com/zhaoyangchneg-lab/resume-gen/actions/runs/51735410529
+- 原 Pull Request #2 正文（离线原文）：`evidence/pr-body.md`
+- 原代码审查（离线原文）：`evidence/code-review.md`
+- 历史 CI 输出（离线原文）：`evidence/pytest-ci-pr.txt`、`evidence/pytest-local.txt`
 - 代码与测试：`src/resume_gen/`、`tests/`、`examples/`、`.github/workflows/ci.yml`
 - 说明文档：README、`prompt_contract.md`、`docs/requirements.md`、`docs/design.md`、`docs/workflow.md`、`docs/ai-collaboration.md`、`docs/testing.md`、`docs/Reflection.md`
+
+> 原 PR #2/#3/#4、审查评论与旧 GitHub Actions 的在线页面已随仓库删除重建而失效，不再保留旧链接；对应原文以仓库内 `docs/evidence/` 的离线材料为准。
 
 ## 4. 工作量与贡献自评（仅任务 3 范围）
 
@@ -48,4 +50,3 @@
 ## 6. 对未来的基本判断
 
 我判断，未来 AI 支持下的软件开发会让编码效率持续提升，但软件工程的核心会进一步转向清晰的需求契约、严谨的质量约束与可追溯的验证体系，工程师将以“问题定义者、架构设计者和结果责任人”的身份参与人机协同。
-

@@ -97,7 +97,7 @@ flowchart TB
 | 输入 | 干净的 `feat/issue-1` 分支、7 个提交、实际 diff 统计与本地验证记录 |
 | 操作（AI） | 读取实际改动、人工验证及贡献估算，生成可粘贴的 Markdown PR 正文（含 `Closes #1`、实现、测试、人工验收清单、AI 工作及贡献比例） |
 | 操作（人） | 运行 `git status` / `git log --oneline main..HEAD` / `git diff --stat main...HEAD`；推送分支；核对正文后创建 base=`main`、compare=`feat/issue-1` 的 PR #2；提交代码审查记录 |
-| 输出 | PR #2：https://github.com/zhaoyangchneg-lab/resume-gen/pull/2 ；PR 正文最终版见 [evidence/pr-body.md](evidence/pr-body.md)；审查记录见 [evidence/code-review.md](evidence/code-review.md) |
+| 输出 | 原 PR #2（网页记录已随重建失效，不再保留旧链接）；PR 正文最终版见 [evidence/pr-body.md](evidence/pr-body.md)；审查记录见 [evidence/code-review.md](evidence/code-review.md) |
 | 验收 | ≥5 个有意义的 Conventional Commits；一次从特性分支经 PR 合入 `main`；PR 描述说明 AI 贡献比例（估算 AI ≈ 75%、人工 ≈ 25%）；审查意见有处理结果 |
 | AI / 人 | AI 起草 PR 文案；人核实事实（未知处标“待填”，CI 通过后才改为已完成的勾选）并控制合并 |
 

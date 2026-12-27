@@ -42,8 +42,8 @@ Markdown 简历生成器：读取一份 JSON 个人资料，输出排版整洁�
 | [docs/Reflection.md](docs/Reflection.md) | 项目实践总结与个人反思（提效分析、AI 幻觉纠正、角色认知、对未来的基本判断） |
 | [docs/Personal-Contribution.md](docs/Personal-Contribution.md) | 团队任务 3 的个人贡献说明与实践总结 |
 | [prompt_contract.md](prompt_contract.md) | 全局 AI 协作规范与冻结的需求契约 D1–D9 |
-| [Issue #1](https://github.com/zhaoyangchneg-lab/resume-gen/issues/1) · [PR #2](https://github.com/zhaoyangchneg-lab/resume-gen/pull/2) · [PR 审查](https://github.com/zhaoyangchneg-lab/resume-gen/pull/2#pullrequestreview-6494114773) | 需求契约、代码审查、合并的 GitHub 原始记录 |
-| [PR CI](https://github.com/zhaoyangchneg-lab/resume-gen/actions/runs/51555447575) · [main CI](https://github.com/zhaoyangchneg-lab/resume-gen/actions/runs/51555704545) | 两次 GitHub Actions 运行记录（均 success） |
+| 线上可访问 | [Issue #1](https://github.com/zhaoyangchneg-lab/resume-gen/issues/1) · [GitHub Actions](https://github.com/zhaoyangchneg-lab/resume-gen/actions) · [重建后的 CI 运行](https://github.com/zhaoyangchneg-lab/resume-gen/actions/runs/51735410529) | 需求契约、当前 CI 运行状态（success） |
+| 离线过程证据 | [PR 正文](docs/evidence/pr-body.md) · [审查记录](docs/evidence/code-review.md) · [CI pytest 输出](docs/evidence/pytest-ci-pr.txt) · [GitHub 快照](docs/evidence/github-final-state.json) | 原 PR #2、代码审查与历史 CI 运行（原网页记录已失效，保留离线原文） |
 
 **架构与数据流**
 
