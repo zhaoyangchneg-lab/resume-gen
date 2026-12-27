@@ -5,6 +5,8 @@
 微型项目：`resume_gen` v0.1.0 —— 把 JSON 个人资料转换为 Markdown 简历的 Python 3.12 命令行工具。
 公开仓库：https://github.com/zhaoyangchneg-lab/resume-gen
 
+> **2026-12-27 新增**：本地 Web 界面 `python -m resume_gen.web`（内置标准库 HTTP 服务 + 浏览器编辑/实时预览），启动说明见根 [README.md](../README.md)「网页界面」；测试增至 12 个（新增 `tests/test_web.py` 4 个）。
+
 > **历史记录说明（2026-12-25）**：仓库曾删除后重建，原 PR #2/#3/#4、审查与旧 CI 的 GitHub 网页记录已无法恢复，也不再保留旧链接；对应原文以 `evidence/` 中的离线材料为准。当前可用的线上入口见第 5 节。
 
 ## 1. 文档导航

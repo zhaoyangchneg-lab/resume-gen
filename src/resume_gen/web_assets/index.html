@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Markdown 简历生成器 · resume_gen</title>
+  <meta name="description" content="本地运行的 Markdown 简历生成器：填写资料，实时预览，一键复制或下载 Markdown 简历。">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">R.</div>
+        <div class="brand-text">
+          <p class="eyebrow">resume_gen · 本地网页版</p>
+          <h1>Markdown 简历生成器</h1>
+        </div>
+      </div>
+      <div class="top-actions" role="toolbar" aria-label="项目操作">
+        <button type="button" class="btn ghost" id="load-sample">载入示例</button>
+        <button type="button" class="btn ghost" id="clear-all">清空</button>
+        <button type="button" class="btn ghost" id="import-btn">导入 JSON</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+        <button type="button" class="btn ghost" id="export-json">导出 JSON</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="editor-pane" aria-label="简历资料编辑">
+        <div class="pane-head">
+          <div>
+            <p class="eyebrow">EDITOR</p>
+            <h2>填写简历资料</h2>
+          </div>
+          <p class="hint">空白栏目会自动隐藏</p>
+        </div>
+
+        <section class="form-card" aria-labelledby="basic-title">
+          <header class="card-head">
+            <span class="step" aria-hidden="true">01</span>
+            <div>
+              <h3 id="basic-title">基本信息</h3>
+              <p>姓名、求职意向、联系方式与个人简介</p>
+            </div>
+          </header>
+          <div class="form-grid">
+            <label class="field">
+              <span>姓名</span>
+              <input id="field-name" autocomplete="name" placeholder="例如：张伟">
+            </label>
+            <label class="field">
+              <span>求职意向 / 头衔</span>
+              <input id="field-title" placeholder="例如：后端工程师">
+            </label>
+            <label class="field">
+              <span>邮箱</span>
+              <input id="field-email" type="email" autocomplete="email" placeholder="name@example.com">
+            </label>
+            <label class="field">
+              <span>电话</span>
+              <input id="field-phone" type="tel" autocomplete="tel" placeholder="例如：138-0000-0000">
+            </label>
+            <label class="field">
+              <span>所在地</span>
+              <input id="field-location" placeholder="例如：上海">
+            </label>
+            <div class="field field-note" aria-hidden="true">
+              <span>小提示</span>
+              <p>只填写你愿意公开在简历里的信息；所有内容只在本机处理。</p>
+            </div>
+            <label class="field span-2">
+              <span>个人简介</span>
+              <textarea id="field-summary" rows="3" placeholder="用两三句话概括你的专业方向与亮点；留空则不显示「摘要」栏目。"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-card" aria-labelledby="education-title">
+          <header class="card-head">
+            <span class="step" aria-hidden="true">02</span>
+            <div>
+              <h3 id="education-title">教育经历</h3>
+              <p>学校、学历、专业与起止时间；按开始时间自动倒序</p>
+            </div>
+          </header>
+          <div id="list-education" class="entries"></div>
+          <button type="button" class="add-btn" data-add="education">＋ 添加教育经历</button>
+        </section>
+
+        <section class="form-card" aria-labelledby="experience-title">
+          <header class="card-head">
+            <span class="step" aria-hidden="true">03</span>
+            <div>
+              <h3 id="experience-title">工作 / 实习经历</h3>
+              <p>公司、职位、时间与工作亮点（每行一条）</p>
+            </div>
+          </header>
+          <div id="list-experience" class="entries"></div>
+          <button type="button" class="add-btn" data-add="experience">＋ 添加工作经历</button>
+        </section>
+
+        <section class="form-card" aria-labelledby="projects-title">
+          <header class="card-head">
+            <span class="step" aria-hidden="true">04</span>
+            <div>
+              <h3 id="projects-title">项目经历</h3>
+              <p>项目名称、担任角色、时间与项目亮点</p>
+            </div>
+          </header>
+          <div id="list-projects" class="entries"></div>
+          <button type="button" class="add-btn" data-add="projects">＋ 添加项目经历</button>
+        </section>
+
+        <p class="form-foot">草稿自动保存在当前浏览器 · 日期格式为 <code>YYYY-MM</code>，结束时间可填 <code>至今</code></p>
+      </section>
+
+      <aside class="preview-pane" aria-label="简历实时预览">
+        <div class="preview-shell" id="preview-shell">
+          <div class="preview-head">
+            <div>
+              <p class="eyebrow">PREVIEW</p>
+              <h2>实时预览</h2>
+            </div>
+            <span id="status-pill" class="status-pill ok" role="status">已生成</span>
+          </div>
+
+          <div class="preview-toolbar">
+            <div class="tabs" role="tablist" aria-label="预览模式">
+              <button type="button" class="tab active" id="tab-rendered" role="tab" aria-selected="true" aria-controls="rendered-view">排版预览</button>
+              <button type="button" class="tab" id="tab-markdown" role="tab" aria-selected="false" aria-controls="markdown-view">Markdown 源码</button>
+            </div>
+            <div class="toolbar-actions">
+              <button type="button" class="btn small" id="copy-md" disabled>复制 Markdown</button>
+              <button type="button" class="btn primary small" id="download-md" disabled>下载 .md</button>
+            </div>
+          </div>
+
+          <div id="error-box" class="error-box" role="alert" hidden>
+            <strong>还有几处需要修正</strong>
+            <ul id="error-list"></ul>
+          </div>
+
+          <div class="preview-scroll" id="preview-scroll">
+            <div id="rendered-view" class="rendered-view">
+              <article id="resume-paper" class="resume-paper" aria-live="polite">
+                <p class="paper-empty">正在生成预览…</p>
+              </article>
+            </div>
+            <pre id="markdown-view" class="markdown-view" hidden></pre>
+          </div>
+
+          <div class="preview-foot">
+            <span id="meta-lines">— 行</span>
+            <span id="meta-bytes">— 字节 · UTF-8 / LF</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="page-foot" aria-label="生成规则提示">
+      <span class="tip-chip">日期格式 YYYY-MM</span>
+      <span class="tip-chip">空栏目整节隐藏</span>
+      <span class="tip-chip">经历按开始时间稳定倒序</span>
+      <span class="tip-chip">写前校验 · 错误不覆盖文件</span>
+      <span class="tip-chip">仅本机运行 · 不上传资料</span>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <noscript>
+    <div class="noscript-box">这个网页界面需要启用 JavaScript。你仍然可以在终端使用 <code>python -m resume_gen</code> 命令行工具。</div>
+  </noscript>
+  <script src="/app.js"></script>
+</body>
+</html>
+

@@ -2,6 +2,8 @@
 
 > 本文件是需求契约的冻结版本，也是与 AI 助手协作时必须遵守的全局规范。
 > 每次修改代码前，先阅读本文件；如有冲突，以本文件的决策为准。
+>
+> **范围补充（2026-12-27）**：应用户要求新增本地 Web 界面 `python -m resume_gen.web`（编辑表单 / 实时预览 / 复制下载 / 导入导出 JSON）。Web 层直接复用 `validate_profile` 与 `render`，原 CLI 的冻结决策 **D1–D9 不变**；下文关于「Web 界面」的 Out 描述保留为 2026-12-24 原始契约的历史记录。
 
 ## 1. 角色与协作约定
 
@@ -92,4 +94,3 @@ def render(profile: dict) -> str: ...
 6. **非法月份与截止日期**：Given `start` 为 `"2023-13"` 或 `end` 为 `"2023-06-01"`，When 校验，Then 报错（含字段路径与 `YYYY-MM`）；`end` 为 `"至今"` 合法。
 7. **错误不覆盖**：Given 输入非法且输出文件已存在，When 运行 CLI，Then 退出码为 2、`stderr` 含 `experience[1].start` 与 `YYYY-MM`，且原输出文件内容未被修改。
 8. **默认覆盖**：Given `resume.md` 已存在，When 只传 `--input` 运行 CLI，Then 退出码为 0、`resume.md` 被新内容覆盖，且不进行任何交互询问。
-

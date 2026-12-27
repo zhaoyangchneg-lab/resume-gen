@@ -190,6 +190,6 @@ $ cat resume.md
 ## 8. 跟踪关系
 
 - 需求与验收：Issue #1、[requirements.md](requirements.md)、`prompt_contract.md`
-- 实现：`src/resume_gen/{loader,renderer,cli}.py`
-- 测试：`tests/` 8 个用例，详见 [testing.md](testing.md)
+- 实现：`src/resume_gen/{loader,renderer,cli}.py`；2026-12-27 新增本地 Web 界面 `src/resume_gen/web.py` + `web_assets/{index.html,style.css,app.js,favicon.svg,sample_profile.json}`
+- 测试：`tests/` 共 12 个用例（原 8 个 CLI 用例 + 新增 `tests/test_web.py` 4 个 Web/API 用例），详见 [testing.md](testing.md)、根 `README.md`
 - 过程：FlowKit 最终导出 [evidence/flowkit-final.json](evidence/flowkit-final.json)

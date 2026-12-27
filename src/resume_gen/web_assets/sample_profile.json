@@ -1,0 +1,63 @@
+{
+  "name": "张伟",
+  "title": "后端工程师",
+  "contact": {
+    "email": "zhangwei@example.com",
+    "phone": "138-0000-0000",
+    "location": "上海"
+  },
+  "summary": "热爱工程实践的后端工程师，关注可测试、可维护的服务设计。",
+  "education": [
+    {
+      "school": "华东师范大学",
+      "degree": "本科",
+      "major": "计算机科学与技术",
+      "start": "2015-09",
+      "end": "2019-06"
+    }
+  ],
+  "experience": [
+    {
+      "company": "星河科技",
+      "role": "后端工程师",
+      "start": "2020-01",
+      "end": "2020-12",
+      "highlights": [
+        "负责订单服务重构，接口延迟下降 30%",
+        "搭建 pytest 自动化回归基线"
+      ]
+    },
+    {
+      "company": "云帆数据",
+      "role": "高级后端工程师",
+      "start": "2021-03",
+      "end": "至今",
+      "highlights": [
+        "设计可观测性平台，覆盖 20+ 核心服务",
+        "推动代码评审清单落地"
+      ]
+    },
+    {
+      "company": "晨光软件",
+      "role": "开发实习生",
+      "start": "2020-01",
+      "end": "2020-06",
+      "highlights": [
+        "实现报表导出模块并补充单元测试"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "resume_gen",
+      "role": "独立开发",
+      "start": "2024-10",
+      "end": "2024-11",
+      "highlights": [
+        "实现 JSON 到 Markdown 的简历渲染与日期校验",
+        "用 pytest 覆盖全部验收标准"
+      ]
+    }
+  ]
+}
+

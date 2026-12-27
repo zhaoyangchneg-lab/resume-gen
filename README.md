@@ -14,6 +14,7 @@ Markdown 简历生成器：读取一份 JSON 个人资料，输出排版整洁�
 - `start` 与 `end` 只接受 `YYYY-MM`（`end` 额外允许 `至今`）；非法时给出具体字段路径并以退出码 2 中止。
 - 校验全部通过后才渲染并写文件：任何输入错误都不会创建或覆盖输出文件。
 - 默认输出到当前目录 `resume.md`，已存在则静默覆盖；支持 `--output` 指定路径。
+- **本地 Web 界面（2026-12-27 新增）**：在浏览器中填写资料、增删经历、实时预览排版与 Markdown 源码、复制/下载 `resume.md`、导入/导出 JSON；数据仅在本机处理。
 
 ## 工作流与工具链
 
@@ -23,7 +24,7 @@ Markdown 简历生成器：读取一份 JSON 个人资料，输出排版整洁�
 | 原型与设计 | FlowKit 生成原型提示词 | 原型提示词与确认反馈保存在 FlowKit 导出记录 |
 | 本地实现 | Python 3.12 + Git（FlowKit 阶段名「VS Code 本地实现」） | `src/resume_gen/` 下的 `cli.py`、`loader.py`、`renderer.py`；本机无 Copilot 扩展，开发指令由当前 AI 助手执行，详见 [docs/workflow.md](docs/workflow.md) 的偏差说明 |
 | 版本管理与协作 | Git + GitHub | 特性分支 `feat/issue-1`，Conventional Commits，Pull Request 合并到 `main` |
-| 测试与质量保障 | pytest + GitHub Actions | `tests/` 下 8 个用例；`.github/workflows/ci.yml` 在 PR/push 到 `main` 时运行 `python -m pytest -q` |
+| 测试与质量保障 | pytest + GitHub Actions | `tests/` 下 12 个用例（8 个 CLI 核心用例 + 4 个 Web API 用例）；`.github/workflows/ci.yml` 在 PR/push 到 `main` 时运行 `python -m pytest -q` |
 | AI 协作 | FlowKit / ECNU Max（生成契约、原型提示词、开发指令、PR 文案）+ DeepSeek Harness（按指令编码） | `prompt_contract.md`：AI 的职责、边界、审核点与冻结决策；交互记录见 [docs/ai-collaboration.md](docs/ai-collaboration.md) |
 
 > 实现的运行时只依赖 Python 3.12 标准库；`pytest>=8.0` 只是开发/测试依赖。
@@ -88,12 +89,15 @@ Markdown 简历生成器：读取一份 JSON 个人资料，输出排版整洁�
 │   ├── __main__.py             # python -m resume_gen 入口
 │   ├── cli.py                  # argparse、退出码、写文件
 │   ├── loader.py               # 读取 + 校验（收集所有错误）
-│   └── renderer.py             # 排序 + 渲染 Markdown
+│   ├── renderer.py             # 排序 + 渲染 Markdown
+│   ├── web.py                  # 本地 Web 服务：静态资源 + /api/render（标准库 http.server）
+│   └── web_assets/             # index.html / style.css / app.js / favicon.svg / sample_profile.json
 └── tests/
     ├── conftest.py             # 读取仓库内虚构样例的夹具
     ├── test_loader.py          # 日期路径、非法月份/截止日期
     ├── test_renderer.py        # 栏目顺序、隐藏空节、邮箱行、稳定排序
-    └── test_cli.py             # 错误不覆盖、默认输出静默覆盖
+    ├── test_cli.py             # 错误不覆盖、默认输出静默覆盖
+    └── test_web.py             # Web API：合法/非法资料、HTTP 静态资源与端到端渲染
 ```
 
 ## 快速开始
@@ -137,20 +141,41 @@ python -m resume_gen --input examples/profile_full.json --output resume.md
 | `--input` | 是 | — | 输入 JSON 个人资料路径 |
 | `--output` | 否 | `resume.md`（当前目录） | 输出 Markdown 路径；存在则直接覆盖，不询问、不备份 |
 
+## 网页界面（本地 Web UI）
+
+2026-12-27 新增。网页与 CLI 共用同一套 `validate_profile()` / `render()`，所以实时预览、空栏目隐藏、稳定倒序与错误提示都和命令行一致。
+
+在仓库根目录启动（已按上方「快速开始」准备好虚拟环境；若没有 `pip install -e .`，先设置 `$env:PYTHONPATH = "src"`）：
+
+```powershell
+.\.venv\Scripts\python.exe -m resume_gen.web
+# 浏览器打开 http://127.0.0.1:8765/
+```
+
+可选参数：
+
+| 参数 | 默认值 | 说明 |
+|---|---|---|
+| `--port` | `8765` | 监听端口；端口被占用时换一个，例如 `--port 8766` |
+| `--host` | `127.0.0.1` | 默认只监听本机；填 `0.0.0.0` 才会对局域网开放（请确认信任网络中的其他设备） |
+| `--open` | 关闭 | 启动后在默认浏览器中自动打开界面 |
+
+界面支持：基本信息表单；教育 / 工作 / 项目经历的动态增删；经历亮点的多行输入；实时排版预览与「Markdown 源码」切换；复制 Markdown、下载 `resume.md`；导入 / 导出 JSON；草稿自动保存在当前浏览器；日期或类型错误时逐条显示后端校验消息。运行时目录不写入任何资料，API 只接收并返回文本。
+
 ## 测试
 
 ```bash
 python -m pytest -q
 ```
 
-本机（Python 3.12.14 + pytest 9.2.0）实际运行结果：
+本机（Python 3.12.14 + pytest 9.2.0，2026-12-27，含新增 Web 测试）实际运行结果：
 
 ```text
-........                                                                 [100%]
-8 passed in 0.04s
+............                                                             [100%]
+12 passed
 ```
 
-8 个用例与契约验收标准的对应关系：
+原 8 个 CLI 核心用例与契约验收标准的对应关系：
 
 | 用例 | 验收点 |
 |---|---|
@@ -162,6 +187,15 @@ python -m pytest -q
 | `test_loader.py::test_invalid_month_13` | 6 非法月份/截止日期报错、`至今` 合法 |
 | `test_cli.py::test_cli_error_does_not_overwrite` | 5/7 非法输入退出码 2 且不覆盖已有输出 |
 | `test_cli.py::test_cli_default_output_overwrites_silently` | 7 默认 `resume.md` 静默覆盖 |
+
+新增 Web 界面用例（`tests/test_web.py`）：
+
+| 用例 | 验证点 |
+|---|---|
+| `test_web_render_valid_profile` | `render_payload` 对完整资料返回与 `render()` 完全一致的 Markdown、字节数、行数；空资料返回空字符串和 0 字节 |
+| `test_web_render_reports_validation_errors` | 非法日期返回 HTTP 400 风格结果，errors 含 `experience[1].start` 与 `YYYY-MM` |
+| `test_web_render_rejects_malformed_payload` | `None` / 列表 / 缺 `profile` / 非对象 profile 等畸形请求返回 400 与错误信息 |
+| `test_web_http_end_to_end` | 启动临时 HTTP 服务：首页与静态资源 200；合法 POST `/api/render` 返回 Markdown；非法 POST 返回 HTTP 400 与校验错误 |
 
 ## 人工验收（逐条对应契约 7 项）
 
@@ -222,6 +256,7 @@ cd /tmp && echo 'OLD' > resume.md && PYTHONPATH=$OLDPWD/src python -m resume_gen
 - **写前校验**：`cli.main` 只有在 `load_profile → validate_profile → render` 全部完成后才打开输出文件，因此非法输入不会创建或破坏已有输出。
 - **AI 贡献与审核**：需求契约、原型提示词与开发指令由 FlowKit 的 ECNU Max 生成；编码由 AI 助手按指令实现，每一步的改动由人（操作者）查看 `git diff`、核对测试断言并提交。`prompt_contract.md` 中的冻结决策是对 AI 生成内容的约束与校正。
 
-## 已知边界（契约 Out）
+## 已知边界与范围变更
 
-PDF/HTML 导出、自定义样式模板、头像、多语言、Web 界面不在本期范围。
+原 2026-12-24 需求契约的 Out 范围为：PDF/HTML 导出、自定义样式模板、头像、多语言、Web 界面。
+**2026-12-27 应用户要求新增 `python -m resume_gen.web` 本地 Web 界面**（同一份校验 / 渲染逻辑之上的图形编辑器，逐项编辑简历资料，**不是**在线托管服务或账户系统）；原 CLI 的功能契约 D1–D9 保持不变。PDF/HTML 下载、自定义样式模板、头像、多语言仍不在范围内。
